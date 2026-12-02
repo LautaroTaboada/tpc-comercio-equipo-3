@@ -9,6 +9,39 @@ namespace negocio
 {
     public class VentaNegocio
     {
+
+        public List<Venta> listar()
+        {
+            List<Venta> lista = new List<Venta>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("Select v.idVenta, v.numeroFactura, v.fecha, v.total, c.nombre, c.apellido From Venta v Inner Join Cliente c On c.idCliente = v.idCliente Order By v.fecha Desc");
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Venta aux = new Venta();
+                    aux.Id = (int)datos.Lector["idVenta"];
+                    aux.NumeroFactura = (string)datos.Lector["numeroFactura"];
+                    aux.Fecha = (DateTime)datos.Lector["fecha"];
+                    aux.Total = (decimal)datos.Lector["total"];
+                    aux.Cliente.Nombre = (string)datos.Lector["nombre"];
+                    aux.Cliente.Apellido = (string)datos.Lector["apellido"];
+                    lista.Add(aux);
+                }
+                return lista;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
         public int registrar(Venta venta)
         {
             decimal total = 0;
