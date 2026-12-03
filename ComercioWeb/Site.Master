@@ -63,6 +63,7 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="Marcas.aspx">Marcas</a></li>
                                     <li><a class="dropdown-item" href="Categorias.aspx">Categorías</a></li>
+                                    <li><a class="dropdown-item" href="Usuarios.aspx">Usuarios</a></li>
                                 </ul>
                             </li>
                         </asp:PlaceHolder>

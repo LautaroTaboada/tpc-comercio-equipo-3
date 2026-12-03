@@ -15,7 +15,7 @@ namespace negocio
             AccesoDatos datos = new AccesoDatos();
             try
             {
-                datos.setearConsulta("SELECT idUsuario, nombre, apellido, activo, idPerfil FROM Usuario WHERE nombreUsuario = @nombreUsuario AND password = @password AND activo = 1");
+                datos.setearConsulta("SELECT idUsuario, nombre, apellido, activo, idPerfil FROM Usuario WHERE nombreUsuario = @nombreUsuario AND password = @password AND activo = 1 AND aprobado = 1");
                 datos.setearParametro("@nombreUsuario", usuario.NombreUsuario);
                 datos.setearParametro("@password", usuario.Password);
 
@@ -51,13 +51,93 @@ namespace negocio
 
             try
             {
-                datos.setearConsulta("INSERT INTO Usuario (nombreUsuario, password, nombre, apellido, email, activo, idPerfil) VALUES (@nombreUsuario, @password, @nombre, @apellido, @email, 1, 2)");
+                datos.setearConsulta("INSERT INTO Usuario (nombreUsuario, password, nombre, apellido, email, activo, idPerfil, aprobado) VALUES (@nombreUsuario, @password, @nombre, @apellido, @email, 1, 2, 0)");
 
                 datos.setearParametro("@nombreUsuario", usuario.NombreUsuario);
                 datos.setearParametro("@password", usuario.Password);
                 datos.setearParametro("@nombre", usuario.Nombre);
                 datos.setearParametro("@apellido", usuario.Apellido);
                 datos.setearParametro("@email", usuario.Email);
+
+                datos.ejecutarAccion();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+        public List<Usuario> listarPendientes()
+        {
+            List<Usuario> lista = new List<Usuario>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("SELECT idUsuario, nombreUsuario, nombre, apellido, email, activo, idPerfil, aprobado FROM Usuario WHERE idPerfil = 2 AND aprobado = 0");
+
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Usuario usuario = new Usuario();
+
+                    usuario.Id = (int)datos.Lector["idUsuario"];
+                    usuario.NombreUsuario = (string)datos.Lector["nombreUsuario"];
+                    usuario.Nombre = (string)datos.Lector["nombre"];
+                    usuario.Apellido = (string)datos.Lector["apellido"];
+                    usuario.Email = (string)datos.Lector["email"];
+                    usuario.Activo = (bool)datos.Lector["activo"];
+                    usuario.Aprobado = (bool)datos.Lector["aprobado"];
+                    usuario.TipoUsuario = TipoUsuario.VENDEDOR;
+
+                    lista.Add(usuario);
+                }
+
+                return lista;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+        public void aprobarUsuario(int idUsuario)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("UPDATE Usuario SET aprobado = 1 WHERE idUsuario = @idUsuario AND idPerfil = 2 AND aprobado = 0");
+
+                datos.setearParametro("@idUsuario", idUsuario);
+
+                datos.ejecutarAccion();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+        public void rechazarUsuario(int idUsuario)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("UPDATE Usuario SET activo = 0 WHERE idUsuario = @idUsuario AND idPerfil = 2 AND aprobado = 0");
+
+                datos.setearParametro("@idUsuario", idUsuario);
 
                 datos.ejecutarAccion();
             }
