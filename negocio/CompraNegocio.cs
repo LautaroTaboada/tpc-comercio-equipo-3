@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace negocio
 {
+
+
+
     public class CompraNegocio
     {
         public void registrar(Compra compra)
@@ -24,7 +27,76 @@ namespace negocio
                 sumarStock(d.Producto.Id, d.Cantidad);
             }
         }
+        public List<Compra> listar()
+        {
+            List<Compra> lista = new List<Compra>();
+            AccesoDatos datos = new AccesoDatos();
 
+            try
+            {
+                datos.setearConsulta("Select c.idCompra, c.fecha, c.total, p.razonSocial From Compra c Inner Join Proveedor p On p.idProveedor = c.idProveedor Order By c.fecha Desc");
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Compra aux = new Compra();
+                    aux.Id = (int)datos.Lector["idCompra"];
+                    aux.Fecha = (DateTime)datos.Lector["fecha"];
+                    aux.Total = (decimal)datos.Lector["total"];
+                    aux.Proveedor.RazonSocial = (string)datos.Lector["razonSocial"];
+                    lista.Add(aux);
+                }
+                return lista;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
+        public Compra obtener(int idCompra)
+        {
+            Compra compra = null;
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("Select c.idCompra, c.fecha, c.total, p.razonSocial, d.cantidad, d.precioCompra, pr.nombre as producto From Compra c Inner Join Proveedor p On p.idProveedor = c.idProveedor Inner Join DetalleCompra d On d.idCompra = c.idCompra Inner Join Producto pr On pr.idProducto = d.idProducto Where c.idCompra = @id");
+                datos.setearParametro("@id", idCompra);
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    if (compra == null)
+                    {
+                        compra = new Compra();
+                        compra.Id = (int)datos.Lector["idCompra"];
+                        compra.Fecha = (DateTime)datos.Lector["fecha"];
+                        compra.Total = (decimal)datos.Lector["total"];
+                        compra.Proveedor.RazonSocial = (string)datos.Lector["razonSocial"];
+                    }
+
+                    DetalleCompra linea = new DetalleCompra();
+                    linea.Cantidad = (int)datos.Lector["cantidad"];
+                    linea.PrecioCompra = (decimal)datos.Lector["precioCompra"];
+                    linea.Producto.Nombre = (string)datos.Lector["producto"];
+                    compra.Detalles.Add(linea);
+                }
+                return compra;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
         private int agregarCompra(Compra compra)
         {
             AccesoDatos datos = new AccesoDatos();

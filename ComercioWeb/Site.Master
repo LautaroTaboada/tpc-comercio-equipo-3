@@ -44,8 +44,12 @@
                         </asp:PlaceHolder>
 
                         <asp:PlaceHolder ID="phCompras" runat="server">
-                            <li class="nav-item">
-                                <a class="nav-link" href="NuevaCompra.aspx">Compras</a>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Compras</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="NuevaCompra.aspx">Nueva compra</a></li>
+                                    <li><a class="dropdown-item" href="HistorialCompras.aspx">Historial</a></li>
+                                </ul>
                             </li>
                         </asp:PlaceHolder>
 

@@ -79,6 +79,7 @@
     <Content Include="FormularioProducto.aspx" />
     <Content Include="FormularioProveedor.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="HistorialCompras.aspx" />
     <Content Include="HistorialVentas.aspx" />
     <Content Include="Inicio.aspx" />
     <Content Include="Login.aspx" />
@@ -175,6 +176,13 @@
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="HistorialCompras.aspx.cs">
+      <DependentUpon>HistorialCompras.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HistorialCompras.aspx.designer.cs">
+      <DependentUpon>HistorialCompras.aspx</DependentUpon>
     </Compile>
     <Compile Include="HistorialVentas.aspx.cs">
       <DependentUpon>HistorialVentas.aspx</DependentUpon>
