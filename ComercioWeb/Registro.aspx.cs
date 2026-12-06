@@ -23,14 +23,13 @@ namespace boostrabdesdecero
             usuario.Nombre = txtNombre.Text.Trim();
             usuario.Apellido = txtApellido.Text.Trim();
             usuario.NombreUsuario = txtUsuario.Text.Trim();
-            usuario.Email = txtEmail.Text.Trim();
             usuario.Password = txtPassword.Text;
 
             string repetirPassword = txtRepetirPassword.Text;
 
             if (usuario.Nombre == "" || usuario.Apellido == "" ||
-            usuario.NombreUsuario == "" || usuario.Email == "" ||
-            usuario.Password == "" || repetirPassword == "")
+                usuario.NombreUsuario == "" || usuario.Password == "" ||
+                repetirPassword == "")
             {
                 Response.Write("<script>alert('Todos los campos son obligatorios.');</script>");
                 return;
@@ -52,7 +51,7 @@ namespace boostrabdesdecero
 
             negocio.registrar(usuario);
 
-            Response.Write("<script>alert('Usuario registrado correctamente.');</script>");
+            Response.Write("<script>alert('Usuario registrado correctamente. Tu solicitud está pendiente de aprobación.');</script>");
         }
     }
 }

@@ -18,6 +18,7 @@ namespace ComercioWeb
                 cargarUsuarios();
             }
         }
+
         private void cargarUsuarios()
         {
             UsuarioNegocio negocio = new UsuarioNegocio();
@@ -25,22 +26,18 @@ namespace ComercioWeb
             dgvUsuarios.DataSource = negocio.listarPendientes();
             dgvUsuarios.DataBind();
         }
+
         protected void dgvUsuarios_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            int idUsuario = Convert.ToInt32(e.CommandArgument);
-
-            UsuarioNegocio negocio = new UsuarioNegocio();
-
             if (e.CommandName == "Aprobar")
             {
-                negocio.aprobarUsuario(idUsuario);
-            }
-            else if (e.CommandName == "Rechazar")
-            {
-                negocio.rechazarUsuario(idUsuario);
-            }
+                int idUsuario = Convert.ToInt32(e.CommandArgument);
 
-            cargarUsuarios();
+                UsuarioNegocio negocio = new UsuarioNegocio();
+                negocio.aprobarUsuario(idUsuario);
+
+                cargarUsuarios();
+            }
         }
     }
 }

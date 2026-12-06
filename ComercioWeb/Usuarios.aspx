@@ -1,4 +1,5 @@
 ﻿
+
 <%@ Page Title="Gestión de usuarios" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Usuarios.aspx.cs" Inherits="ComercioWeb.Usuarios" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -6,32 +7,31 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
-    <h2>Usuarios pendientes de aprobacion</h2>
+    <h2>Usuarios pendientes de aprobación</h2>
 
     <asp:GridView ID="dgvUsuarios" runat="server"
-          AutoGenerateColumns="False"
-           CssClass="table table-striped"
-           EmptyDataText="No hay usuarios pendientes de aprobacion."
-           OnRowCommand="dgvUsuarios_RowCommand">
+        AutoGenerateColumns="False"
+        CssClass="table table-striped"
+        EmptyDataText="No hay usuarios pendientes de aprobación."
+        OnRowCommand="dgvUsuarios_RowCommand">
 
         <Columns>
             <asp:BoundField DataField="Id" HeaderText="ID" />
             <asp:BoundField DataField="NombreUsuario" HeaderText="Usuario" />
             <asp:BoundField DataField="Nombre" HeaderText="Nombre" />
             <asp:BoundField DataField="Apellido" HeaderText="Apellido" />
-            <asp:BoundField DataField="Email" HeaderText="Correo electrónico" />
 
             <asp:TemplateField HeaderText="Acciones">
-          <ItemTemplate>
-           <asp:Button
-            ID="btnAprobar"
-            runat="server"
-            Text="Aprobar"
-            CssClass="btn btn-success"
-            CommandName="Aprobar"
-            CommandArgument='<%# Eval("Id") %>' />
-           </ItemTemplate>
-         </asp:TemplateField>
+                <ItemTemplate>
+                    <asp:Button
+                        ID="btnAprobar"
+                        runat="server"
+                        Text="Aprobar"
+                        CssClass="btn btn-success"
+                        CommandName="Aprobar"
+                        CommandArgument='<%# Eval("Id") %>' />
+                </ItemTemplate>
+            </asp:TemplateField>
         </Columns>
 
     </asp:GridView>

@@ -20,17 +20,15 @@ namespace negocio
                 datos.setearParametro("@password", usuario.Password);
 
                 datos.ejecutarLectura();
-
                 if (datos.Lector.Read())
                 {
-                    usuario.Id = (int)datos.Lector["idUsuario"];
-                    usuario.Nombre = (string)datos.Lector["nombre"];
-                    usuario.Apellido = (string)datos.Lector["apellido"];
-                    usuario.Activo = (bool)datos.Lector["activo"];
+                    Usuario usuarioLogueado = leerUsuario(datos);
 
-
-                    int idPerfil = (int)datos.Lector["idPerfil"];
-                    usuario.TipoUsuario = idPerfil == 1 ? TipoUsuario.ADMINISTRADOR : TipoUsuario.VENDEDOR;
+                    usuario.Id = usuarioLogueado.Id;
+                    usuario.Nombre = usuarioLogueado.Nombre;
+                    usuario.Apellido = usuarioLogueado.Apellido;
+                    usuario.Activo = usuarioLogueado.Activo;
+                    usuario.TipoUsuario = usuarioLogueado.TipoUsuario;
 
                     return true;
                 }
@@ -51,13 +49,12 @@ namespace negocio
 
             try
             {
-                datos.setearConsulta("INSERT INTO Usuario (nombreUsuario, password, nombre, apellido, email, activo, idPerfil, aprobado) VALUES (@nombreUsuario, @password, @nombre, @apellido, @email, 1, 2, 0)");
+                datos.setearConsulta("INSERT INTO Usuario (nombreUsuario, password, nombre, apellido, activo, idPerfil, aprobado) VALUES (@nombreUsuario, @password, @nombre, @apellido, 0, 2, 0)");
 
                 datos.setearParametro("@nombreUsuario", usuario.NombreUsuario);
                 datos.setearParametro("@password", usuario.Password);
                 datos.setearParametro("@nombre", usuario.Nombre);
                 datos.setearParametro("@apellido", usuario.Apellido);
-                datos.setearParametro("@email", usuario.Email);
 
                 datos.ejecutarAccion();
             }
@@ -77,23 +74,13 @@ namespace negocio
 
             try
             {
-                datos.setearConsulta("SELECT idUsuario, nombreUsuario, nombre, apellido, email, activo, idPerfil, aprobado FROM Usuario WHERE idPerfil = 2 AND aprobado = 0");
+                datos.setearConsulta("SELECT idUsuario, nombreUsuario, nombre, apellido, activo, idPerfil FROM Usuario WHERE idPerfil = 2 AND aprobado = 0");
 
                 datos.ejecutarLectura();
 
                 while (datos.Lector.Read())
                 {
-                    Usuario usuario = new Usuario();
-
-                    usuario.Id = (int)datos.Lector["idUsuario"];
-                    usuario.NombreUsuario = (string)datos.Lector["nombreUsuario"];
-                    usuario.Nombre = (string)datos.Lector["nombre"];
-                    usuario.Apellido = (string)datos.Lector["apellido"];
-                    usuario.Email = (string)datos.Lector["email"];
-                    usuario.Activo = (bool)datos.Lector["activo"];
-                    usuario.Aprobado = (bool)datos.Lector["aprobado"];
-                    usuario.TipoUsuario = TipoUsuario.VENDEDOR;
-
+                    Usuario usuario = leerUsuario(datos);
                     lista.Add(usuario);
                 }
 
@@ -108,13 +95,146 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+
+        public List<Usuario> listar(bool soloActivos = true)
+        {
+            List<Usuario> lista = new List<Usuario>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                string consulta = "SELECT idUsuario, nombreUsuario, nombre, apellido, activo, idPerfil FROM Usuario";
+
+                if (soloActivos)
+                {
+                    consulta += " WHERE activo = 1";
+                }
+
+                consulta += " ORDER BY nombreUsuario";
+
+                datos.setearConsulta(consulta);
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Usuario usuario = leerUsuario(datos);
+                    lista.Add(usuario);
+                }
+
+                return lista;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+        public Usuario buscarPorId(int id)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("SELECT idUsuario, nombreUsuario, nombre, apellido, activo, idPerfil FROM Usuario WHERE idUsuario = @idUsuario");
+                datos.setearParametro("@idUsuario", id);
+
+                datos.ejecutarLectura();
+
+                if (datos.Lector.Read())
+                {
+                    return leerUsuario(datos);
+                }
+
+                return null;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+        public void modificar(Usuario usuario)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("UPDATE Usuario SET nombreUsuario = @nombreUsuario, nombre = @nombre, apellido = @apellido WHERE idUsuario = @idUsuario");
+
+                datos.setearParametro("@nombreUsuario", usuario.NombreUsuario);
+                datos.setearParametro("@nombre", usuario.Nombre);
+                datos.setearParametro("@apellido", usuario.Apellido);
+                datos.setearParametro("@idUsuario", usuario.Id);
+
+                datos.ejecutarAccion();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
+        public void eliminar(int id)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("UPDATE Usuario SET activo = 0 WHERE idUsuario = @idUsuario");
+
+                datos.setearParametro("@idUsuario", id);
+
+                datos.ejecutarAccion();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
+        public void reactivar(int id)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("UPDATE Usuario SET activo = 1 WHERE idUsuario = @idUsuario AND idPerfil = 2");
+
+                datos.setearParametro("@idUsuario", id);
+
+                datos.ejecutarAccion();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
         public void aprobarUsuario(int idUsuario)
         {
             AccesoDatos datos = new AccesoDatos();
 
             try
             {
-                datos.setearConsulta("UPDATE Usuario SET aprobado = 1 WHERE idUsuario = @idUsuario AND idPerfil = 2 AND aprobado = 0");
+                datos.setearConsulta("UPDATE Usuario SET aprobado = 1, activo = 1 WHERE idUsuario = @idUsuario AND idPerfil = 2 AND aprobado = 0");
 
                 datos.setearParametro("@idUsuario", idUsuario);
 
@@ -129,26 +249,23 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
-        public void rechazarUsuario(int idUsuario)
+        private Usuario leerUsuario(AccesoDatos datos)
         {
-            AccesoDatos datos = new AccesoDatos();
+            Usuario usuario = new Usuario();
 
-            try
-            {
-                datos.setearConsulta("UPDATE Usuario SET activo = 0 WHERE idUsuario = @idUsuario AND idPerfil = 2 AND aprobado = 0");
+            usuario.Id = (int)datos.Lector["idUsuario"];
+            usuario.NombreUsuario = (string)datos.Lector["nombreUsuario"];
+            usuario.Nombre = (string)datos.Lector["nombre"];
+            usuario.Apellido = (string)datos.Lector["apellido"];
+            usuario.Activo = (bool)datos.Lector["activo"];
 
-                datos.setearParametro("@idUsuario", idUsuario);
+            int idPerfil = (int)datos.Lector["idPerfil"];
 
-                datos.ejecutarAccion();
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-            finally
-            {
-                datos.cerrarConexion();
-            }
+            usuario.TipoUsuario = idPerfil == 1
+                ? TipoUsuario.ADMINISTRADOR
+                : TipoUsuario.VENDEDOR;
+
+            return usuario;
         }
         public bool existeUsuario(string nombreUsuario)
         {
@@ -161,25 +278,25 @@ namespace negocio
 
                 return datos.ejecutarAccionScalar() > 0;
             }
-            catch (Exception ex)
+            catch (Exception )
             {
-                throw ex;
+                throw;
             }
             finally
             {
                 datos.cerrarConexion();
             }
         }
-        public bool verificarUsuarioEmail(string nombreUsuario, string email)
+        public bool existeUsuario(string nombreUsuario, int idExcluir)
         {
             AccesoDatos datos = new AccesoDatos();
 
             try
             {
-                datos.setearConsulta("SELECT COUNT(*) FROM Usuario WHERE nombreUsuario = @nombreUsuario AND email = @email AND activo = 1");
+                datos.setearConsulta("SELECT COUNT(*) FROM Usuario WHERE nombreUsuario = @nombreUsuario AND idUsuario <> @idExcluir");
 
                 datos.setearParametro("@nombreUsuario", nombreUsuario);
-                datos.setearParametro("@email", email);
+                datos.setearParametro("@idExcluir", idExcluir);
 
                 return datos.ejecutarAccionScalar() > 0;
             }
@@ -192,5 +309,7 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+
+
     }
 }
