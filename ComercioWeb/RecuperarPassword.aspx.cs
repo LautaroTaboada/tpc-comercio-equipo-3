@@ -28,8 +28,8 @@ namespace boostrabdesdecero
 
             UsuarioNegocio negocio = new UsuarioNegocio();
 
-            bool coincide = negocio.verificarUsuarioEmail(usuario, email);
-
+            //bool coincide = negocio.verificarUsuarioEmail(usuario, email);
+            bool coincide = false;
             if (coincide)
             {
                 try

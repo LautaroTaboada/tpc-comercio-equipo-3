@@ -14,7 +14,7 @@
             <label class="form-label">Nombre de usuario</label>
             <asp:TextBox runat="server" CssClass="form-control" ID="txtEmail" />
         </div>
-
+        
         <div class="mb-3">
             <label class="form-label">Contraseña</label>
             <asp:TextBox runat="server" CssClass="form-control" ID="txtPassword" TextMode="Password" />

@@ -19,7 +19,7 @@
 
                 <a class="navbar-brand" href="Inicio.aspx">Mi Comercio</a>
 
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav w-100">
 
                     <asp:PlaceHolder ID="menuConSesion" runat="server" Visible="false">
 
@@ -36,6 +36,7 @@
                         <li class="nav-item">
                             <a class="nav-link" href="Clientes.aspx">Clientes</a>
                         </li>
+
 
                         <asp:PlaceHolder ID="phProveedores" runat="server">
                             <li class="nav-item">
@@ -72,6 +73,10 @@
                             </li>
                         </asp:PlaceHolder>
 
+                        <li class="nav-item d-flex align-items-center ms-auto me-2">
+                            <asp:Label ID="lblPerfil" runat="server" CssClass="badge bg-secondary" />
+                        </li>
+
                         <li class="nav-item">
                             <asp:LinkButton ID="btnCerrarSesion" runat="server"
                                 CssClass="nav-link" OnClick="btnCerrarSesion_Click"
@@ -90,6 +95,7 @@
                         <li class="nav-item">
                             <a class="nav-link" href="Registro.aspx">Registrarse</a>
                         </li>
+
 
                     </asp:PlaceHolder>
 
