@@ -48,6 +48,19 @@ namespace ComercioWeb
                 negocio.aprobarUsuario(idUsuario);
 
                 cargarUsuarios();
+                cargarVendedores();
+            }
+        }
+        protected void dgvVendedores_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "Desactivar")
+            {
+                int id = Convert.ToInt32(e.CommandArgument);
+
+                UsuarioNegocio negocio = new UsuarioNegocio();
+                negocio.desactivarVendedor(id);
+
+                cargarVendedores();
             }
         }
     }

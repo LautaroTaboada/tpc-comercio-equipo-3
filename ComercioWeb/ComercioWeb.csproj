@@ -91,6 +91,7 @@
     <Content Include="RecuperarPassword.aspx" />
     <Content Include="Registro.aspx" />
     <Content Include="Usuarios.aspx" />
+    <Content Include="UsuariosInactivos.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -286,6 +287,13 @@
     </Compile>
     <Compile Include="Usuarios.aspx.designer.cs">
       <DependentUpon>Usuarios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UsuariosInactivos.aspx.cs">
+      <DependentUpon>UsuariosInactivos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UsuariosInactivos.aspx.designer.cs">
+      <DependentUpon>UsuariosInactivos.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

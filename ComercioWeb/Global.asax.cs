@@ -30,13 +30,16 @@ namespace ComercioWeb
 
         }
 
+
         protected void Application_Error(object sender, EventArgs e)
         {
             Exception exc = Server.GetLastError();
-            Session.Add("error", exc.GetBaseException().Message);
-            Server.Transfer("Error.aspx");
 
+            Server.ClearError();
+
+            Response.Write("<pre>" + Server.HtmlEncode(exc.ToString()) + "</pre>");
         }
+
 
         protected void Session_End(object sender, EventArgs e)
         {

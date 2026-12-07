@@ -124,7 +124,34 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+        public List<Usuario> listarVendedoresInactivos()
+        {
+            List<Usuario> lista = new List<Usuario>();
+            AccesoDatos datos = new AccesoDatos();
 
+            try
+            {
+                datos.setearConsulta("SELECT idUsuario, nombreUsuario, nombre, apellido, activo, idPerfil FROM Usuario WHERE idPerfil = 2 AND aprobado = 1 AND activo = 0 ORDER BY nombreUsuario");
+
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Usuario usuario = leerUsuario(datos);
+                    lista.Add(usuario);
+                }
+
+                return lista;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
         public List<Usuario> listar(bool soloActivos = true)
         {
             List<Usuario> lista = new List<Usuario>();
@@ -235,15 +262,14 @@ namespace negocio
             }
         }
 
-        public void reactivar(int id)
+        public void desactivarVendedor(int id)
         {
             AccesoDatos datos = new AccesoDatos();
 
             try
             {
-                datos.setearConsulta("UPDATE Usuario SET activo = 1 WHERE idUsuario = @idUsuario AND idPerfil = 2");
-
-                datos.setearParametro("@idUsuario", id);
+                datos.setearConsulta("UPDATE Usuario SET activo = 0 WHERE idUsuario = @id AND idPerfil = 2 AND aprobado = 1");
+                datos.setearParametro("@id", id);
 
                 datos.ejecutarAccion();
             }
@@ -256,6 +282,30 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+
+
+        public void reactivar(int id)
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("UPDATE Usuario SET activo = 1 WHERE idUsuario = @id AND idPerfil = 2 AND aprobado = 1");
+
+                datos.setearParametro("@id", id);
+
+                datos.ejecutarAccion();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
 
         public void aprobarUsuario(int idUsuario)
         {

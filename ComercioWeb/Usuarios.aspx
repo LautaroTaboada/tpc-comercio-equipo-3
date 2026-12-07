@@ -39,20 +39,38 @@
 <hr />
 
 <h2 class="mt-4">Vendedores aprobados</h2>
+    <div class="mb-3">
+    <a href="UsuariosInactivos.aspx">Ver vendedores inactivos</a>
+</div>
 
 <asp:GridView ID="dgvVendedores" runat="server"
     AutoGenerateColumns="False"
     CssClass="table table-striped"
-    EmptyDataText="No hay vendedores aprobados.">
+    EmptyDataText="No hay vendedores aprobados."
+    OnRowCommand="dgvVendedores_RowCommand">
 
     <Columns>
         <asp:BoundField DataField="Id" HeaderText="ID" />
         <asp:BoundField DataField="NombreUsuario" HeaderText="Usuario" />
         <asp:BoundField DataField="Nombre" HeaderText="Nombre" />
         <asp:BoundField DataField="Apellido" HeaderText="Apellido" />
+
+        <asp:TemplateField HeaderText="Acciones">
+            <ItemTemplate>
+                <asp:Button
+                    ID="btnDesactivar"
+                    runat="server"
+                    Text="Desactivar"
+                    CssClass="btn btn-outline-danger btn-sm"
+                    CommandName="Desactivar"
+                    CommandArgument='<%# Eval("Id") %>'
+                    OnClientClick="return confirm('¿Está seguro de desactivar este vendedor?');" />
+            </ItemTemplate>
+        </asp:TemplateField>
     </Columns>
 
 </asp:GridView>
+
 
 
 </asp:Content>
