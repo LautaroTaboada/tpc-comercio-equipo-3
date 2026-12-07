@@ -35,6 +35,25 @@
         </Columns>
 
     </asp:GridView>
+                
+<hr />
+
+<h2 class="mt-4">Vendedores aprobados</h2>
+
+<asp:GridView ID="dgvVendedores" runat="server"
+    AutoGenerateColumns="False"
+    CssClass="table table-striped"
+    EmptyDataText="No hay vendedores aprobados.">
+
+    <Columns>
+        <asp:BoundField DataField="Id" HeaderText="ID" />
+        <asp:BoundField DataField="NombreUsuario" HeaderText="Usuario" />
+        <asp:BoundField DataField="Nombre" HeaderText="Nombre" />
+        <asp:BoundField DataField="Apellido" HeaderText="Apellido" />
+    </Columns>
+
+</asp:GridView>
+
 
 </asp:Content>
 

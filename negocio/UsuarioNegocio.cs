@@ -96,6 +96,35 @@ namespace negocio
             }
         }
 
+        public List<Usuario> listarVendedoresActivos()
+        {
+            List<Usuario> lista = new List<Usuario>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta("SELECT idUsuario, nombreUsuario, nombre, apellido, activo, idPerfil FROM Usuario WHERE idPerfil = 2 AND aprobado = 1 AND activo = 1 ORDER BY nombreUsuario");
+
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Usuario usuario = leerUsuario(datos);
+                    lista.Add(usuario);
+                }
+
+                return lista;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
         public List<Usuario> listar(bool soloActivos = true)
         {
             List<Usuario> lista = new List<Usuario>();

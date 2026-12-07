@@ -11,13 +11,16 @@ namespace ComercioWeb
 {
     public partial class Usuarios : System.Web.UI.Page
     {
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 cargarUsuarios();
+                cargarVendedores();
             }
         }
+
 
         private void cargarUsuarios()
         {
@@ -25,6 +28,14 @@ namespace ComercioWeb
 
             dgvUsuarios.DataSource = negocio.listarPendientes();
             dgvUsuarios.DataBind();
+        }
+
+        private void cargarVendedores()
+        {
+            UsuarioNegocio negocio = new UsuarioNegocio();
+
+            dgvVendedores.DataSource = negocio.listarVendedoresActivos();
+            dgvVendedores.DataBind();
         }
 
         protected void dgvUsuarios_RowCommand(object sender, GridViewCommandEventArgs e)
