@@ -1,0 +1,137 @@
+﻿
+:root {
+    /* Colores principales */
+    --color-rojo: #D91438;
+    --color-verde: #00B33C;
+    --color-azul: #0B4FDC;
+    --color-amarillo: #FFD000;
+    /* Variantes */
+    --color-amarillo-hover: #E6BC00;
+    --color-rojo-oscuro: #8B0000;
+    --color-azul-oscuro: #0830C2;
+    --color-verde-oscuro: #008000;
+    --color-verde-hover: #009900;
+    /* Neutros */
+    --color-blanco: #FFFFFF;
+    --color-blanco-translucido: rgba(255, 255, 255, 0.96);
+    --color-gris-claro: #F1F5F9;
+    --color-fondo: #F8FAFC;
+    --color-borde: #E2E8F0;
+    /* Textos */
+    --color-texto: #0F172A;
+    --color-texto-secundario: #475569;
+    --color-texto-suave: #64748B;
+}
+
+/* Estructura general */
+.dashboard-container {
+    padding: 30px;
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+    .dashboard-header h2 {
+        color: var(--color-texto);
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        color: var(--color-texto-secundario);
+        margin: 0;
+    }
+
+/* Distribución */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Tarjetas */
+.dashboard-card {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 14px;
+    padding: 25px;
+    min-height: 155px;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.10);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+    }
+
+/* Colores sólidos */
+.card-ventas {
+    background-color: var(--color-rojo);
+}
+
+.card-compras {
+    background-color: var(--color-verde);
+}
+
+.card-stock {
+    background-color: var(--color-amarillo);
+}
+
+.card-vendedores {
+    background-color: var(--color-azul);
+}
+
+/* Textos blancos */
+.dashboard-card-label,
+.dashboard-card h3,
+.dashboard-card p {
+    color: var(--color-blanco);
+}
+
+.dashboard-card-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.dashboard-card p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Texto oscuro sobre amarillo */
+.card-stock .dashboard-card-label,
+.card-stock h3,
+.card-stock p {
+    color: var(--color-texto);
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-container {
+        padding: 18px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
