@@ -10,7 +10,12 @@
         <div class="col-md-4">
             <div class="mb-3">
                 <label class="form-label">Nombre</label>
-                <asp:TextBox runat="server" ID="txtNombre" CssClass="form-control" />
+
+                <asp:TextBox runat="server" ID="txtNombre" CssClass="form-control" MaxLength="100" />
+                <asp:RequiredFieldValidator ErrorMessage="El nombre es obligatorio."
+                 ControlToValidate="txtNombre" runat="server" CssClass="text-danger" />
+
+
             </div>
            <asp:Button Text="Agregar" runat="server" ID="btnAgregar" CssClass="btn btn-primary" OnClick="btnAgregar_Click" />
            <asp:Label ID="lblMensaje" runat="server" />
@@ -29,8 +34,8 @@
             DataField="Nombre" />
         <asp:TemplateField HeaderText="Acción" HeaderStyle-CssClass="text-end" ItemStyle-CssClass="text-end text-nowrap">
             <ItemTemplate>
-                <asp:LinkButton runat="server" CommandName="Select" Text="✍" CssClass="btn btn-sm btn-outline-secondary" />
-                <asp:LinkButton runat="server" CommandName="Delete" Text="Desactivar" CssClass="btn btn-sm btn-outline-danger ms-1" />
+                <asp:LinkButton runat="server" CommandName="Select" Text="✍" CssClass="btn btn-sm btn-outline-secondary" CausesValidation="false" />
+                <asp:LinkButton runat="server" CommandName="Delete" Text="Desactivar" CssClass="btn btn-sm btn-outline-danger ms-1" CausesValidation="false" />
             </ItemTemplate>
         </asp:TemplateField>
 

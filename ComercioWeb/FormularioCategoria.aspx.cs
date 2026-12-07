@@ -32,6 +32,9 @@ namespace ComercioWeb
         }
         protected void btnAceptar_Click(object sender, EventArgs e)
         {
+            Page.Validate();
+            if (!Page.IsValid) return;
+
             Categoria nueva = new Categoria();
             CategoriaNegocio negocio = new CategoriaNegocio();
 

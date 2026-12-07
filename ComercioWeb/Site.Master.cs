@@ -52,7 +52,7 @@ namespace ComercioWeb
                 || Page is NuevaCompra || Page is HistorialCompras
                 || Page is Marcas || Page is MarcasInactivas || Page is FormularioMarca
                 || Page is Categorias || Page is CategoriasInactivas || Page is FormularioCategoria
-               || Page is Usuarios;
+               || Page is Usuarios || Page is UsuariosInactivos;
         }
 
         protected void btnCerrarSesion_Click(object sender, EventArgs e)

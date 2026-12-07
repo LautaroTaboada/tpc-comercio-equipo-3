@@ -33,6 +33,9 @@ namespace ComercioWeb
 
         protected void btnAceptar_Click(object sender, EventArgs e)
         {
+            Page.Validate();
+            if (!Page.IsValid) return;
+
             Marca nueva = new Marca();
             MarcaNegocio negocio = new MarcaNegocio();
 

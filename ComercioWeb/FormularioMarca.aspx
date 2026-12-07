@@ -17,7 +17,9 @@
 
             <div class="mb-3">
                 <label for="txtNombre" class="form-label">Nombre:</label>
-                <asp:TextBox runat="server" ID="txtNombre" CssClass="form-control" />
+                <asp:TextBox runat="server" ID="txtNombre" CssClass="form-control" MaxLength="100" />
+                <asp:RequiredFieldValidator ErrorMessage="El nombre es obligatorio."
+                    ControlToValidate="txtNombre" runat="server" CssClass="text-danger" />
             </div>
 
             <div class="mb-3">

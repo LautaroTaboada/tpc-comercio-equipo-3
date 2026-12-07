@@ -22,6 +22,10 @@ namespace ComercioWeb
         }
         protected void btnAgregar_Click(object sender, EventArgs e)
         {
+
+            Page.Validate();
+            if (!Page.IsValid) return;
+
             CategoriaNegocio negocio = new CategoriaNegocio();
 
             if (!string.IsNullOrEmpty(txtNombre.Text.Trim()))
