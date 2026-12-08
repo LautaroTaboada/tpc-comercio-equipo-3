@@ -38,6 +38,43 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+        public List<Marca> buscar(string filtro)
+        {
+            List<Marca> lista = new List<Marca>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta(@"SELECT idMarca, nombre, activo
+                              FROM Marca
+                              WHERE activo = 1
+                              AND nombre LIKE @filtro
+                              ORDER BY nombre");
+
+                datos.setearParametro("@filtro", "%" + filtro.Trim() + "%");
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Marca aux = new Marca();
+                    aux.Id = (int)datos.Lector["idMarca"];
+                    aux.Nombre = (string)datos.Lector["nombre"];
+                    aux.Activo = (bool)datos.Lector["activo"];
+
+                    lista.Add(aux);
+                }
+
+                return lista;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
         public List<Marca> listar(string id)
         {
             List<Marca> lista = new List<Marca>();

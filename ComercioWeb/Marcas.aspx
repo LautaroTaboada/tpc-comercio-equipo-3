@@ -9,6 +9,15 @@
     <div class="row">
         <div class="col-md-4">
             <div class="mb-3">
+                <div class="row mb-3">
+    <div class="col-md-6">
+        <asp:TextBox ID="txtBuscarMarca" runat="server"
+            CssClass="form-control"
+            placeholder="Buscar marca por nombre..."
+            AutoPostBack="true"
+            OnTextChanged="txtBuscarMarca_TextChanged" />
+    </div>
+</div>
                 <label class="form-label">Nombre</label>
                 <asp:TextBox runat="server" ID="txtNombre" CssClass="form-control" MaxLength="100" />
                 <asp:RequiredFieldValidator ErrorMessage="El nombre es obligatorio."

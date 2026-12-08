@@ -15,11 +15,10 @@ namespace ComercioWeb
         {
             if (!IsPostBack)
             {
-                CategoriaNegocio negocio = new CategoriaNegocio();
-                dgvCategorias.DataSource = negocio.listar();
-                dgvCategorias.DataBind();
+                cargarCategorias();
             }
         }
+
         protected void btnAgregar_Click(object sender, EventArgs e)
         {
 
@@ -37,8 +36,8 @@ namespace ComercioWeb
 
                     negocio.agregar(nueva);
 
-                    dgvCategorias.DataSource = negocio.listar();
-                    dgvCategorias.DataBind();
+                    cargarCategorias();
+
 
                     txtNombre.Text = "";
                     lblMensaje.Text = "Categoria agregada correctamente";
@@ -66,8 +65,31 @@ namespace ComercioWeb
 
             negocio.eliminar(id);
 
-            dgvCategorias.DataSource = negocio.listar();
+            cargarCategorias();
+        }
+
+        private void cargarCategorias()
+        {
+            CategoriaNegocio negocio = new CategoriaNegocio();
+
+            string filtro = txtBuscarCategoria.Text.Trim();
+
+            if (filtro == "")
+            {
+                dgvCategorias.DataSource = negocio.listar();
+            }
+            else
+            {
+                dgvCategorias.DataSource = negocio.buscar(filtro);
+            }
+
             dgvCategorias.DataBind();
         }
+
+        protected void txtBuscarCategoria_TextChanged(object sender, EventArgs e)
+        {
+            cargarCategorias();
+        }
+
     }
 }

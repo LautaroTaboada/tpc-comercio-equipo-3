@@ -124,6 +124,49 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+
+        public List<Usuario> buscarVendedoresActivos(string filtro)
+        {
+            List<Usuario> lista = new List<Usuario>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta(@"SELECT idUsuario, nombreUsuario, nombre, apellido, activo, idPerfil
+                              FROM Usuario
+                              WHERE idPerfil = 2
+                              AND aprobado = 1
+                              AND activo = 1
+                              AND (
+                                  nombreUsuario LIKE @filtro
+                                  OR nombre LIKE @filtro
+                                  OR apellido LIKE @filtro
+                                  OR nombre + ' ' + apellido LIKE @filtro
+                              )
+                              ORDER BY nombreUsuario");
+
+                datos.setearParametro("@filtro", "%" + filtro.Trim() + "%");
+
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Usuario usuario = leerUsuario(datos);
+                    lista.Add(usuario);
+                }
+
+                return lista;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
         public List<Usuario> listarVendedoresInactivos()
         {
             List<Usuario> lista = new List<Usuario>();

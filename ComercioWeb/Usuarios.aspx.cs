@@ -30,11 +30,22 @@ namespace ComercioWeb
             dgvUsuarios.DataBind();
         }
 
+
         private void cargarVendedores()
         {
             UsuarioNegocio negocio = new UsuarioNegocio();
 
-            dgvVendedores.DataSource = negocio.listarVendedoresActivos();
+            string filtro = txtBuscarVendedor.Text.Trim();
+
+            if (filtro == "")
+            {
+                dgvVendedores.DataSource = negocio.listarVendedoresActivos();
+            }
+            else
+            {
+                dgvVendedores.DataSource = negocio.buscarVendedoresActivos(filtro);
+            }
+
             dgvVendedores.DataBind();
         }
 
@@ -53,15 +64,24 @@ namespace ComercioWeb
         }
         protected void dgvVendedores_RowCommand(object sender, GridViewCommandEventArgs e)
         {
+            int id = Convert.ToInt32(e.CommandArgument);
+
+            if (e.CommandName == "Editar")
+            {
+                Response.Redirect("ModificarVendedor.aspx?id=" + id);
+            }
+
             if (e.CommandName == "Desactivar")
             {
-                int id = Convert.ToInt32(e.CommandArgument);
-
                 UsuarioNegocio negocio = new UsuarioNegocio();
                 negocio.desactivarVendedor(id);
 
                 cargarVendedores();
             }
+        }
+        protected void txtBuscarVendedor_TextChanged(object sender, EventArgs e)
+        {
+            cargarVendedores();
         }
     }
 }

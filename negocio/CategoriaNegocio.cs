@@ -54,6 +54,46 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+
+        public List<Categoria> buscar(string filtro)
+        {
+            List<Categoria> lista = new List<Categoria>();
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+                datos.setearConsulta(@"SELECT idCategoria, nombre, activo
+                              FROM Categoria
+                              WHERE activo = 1
+                              AND nombre LIKE @filtro
+                              ORDER BY nombre");
+
+                datos.setearParametro("@filtro", "%" + filtro.Trim() + "%");
+
+                datos.ejecutarLectura();
+
+                while (datos.Lector.Read())
+                {
+                    Categoria aux = new Categoria();
+                    aux.Id = (int)datos.Lector["idCategoria"];
+                    aux.Nombre = (string)datos.Lector["nombre"];
+                    aux.Activo = (bool)datos.Lector["activo"];
+
+                    lista.Add(aux);
+                }
+
+                return lista;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
         public List<Categoria> listarInactivas()
         {
             List<Categoria> lista = new List<Categoria>();

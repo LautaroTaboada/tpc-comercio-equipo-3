@@ -22,7 +22,13 @@ namespace ComercioWeb
         private void cargarMarcas()
         {
             MarcaNegocio negocio = new MarcaNegocio();
-            gvMarcas.DataSource = negocio.listar();
+            string filtro = txtBuscarMarca.Text.Trim();
+
+            if (filtro == "")
+                gvMarcas.DataSource = negocio.listar();
+            else
+                gvMarcas.DataSource = negocio.buscar(filtro);
+
             gvMarcas.DataBind();
         }
         protected void btnAgregar_Click(object sender, EventArgs e)
@@ -55,8 +61,11 @@ namespace ComercioWeb
 
             negocio.eliminar(id);
 
-            gvMarcas.DataSource = negocio.listar();
-            gvMarcas.DataBind();
+            cargarMarcas();
+        }
+        protected void txtBuscarMarca_TextChanged(object sender, EventArgs e)
+        {
+            cargarMarcas();
         }
     }
 }

@@ -7,6 +7,19 @@
         <a href="CategoriasInactivas.aspx" class="btn btn-outline-secondary">Ver inactivas</a>
     </div>
     <div class="row">
+        
+<div class="row mb-3">
+    <div class="col-md-6">
+        <asp:TextBox
+            ID="txtBuscarCategoria"
+            runat="server"
+            CssClass="form-control"
+            placeholder="Buscar categoría por nombre..."
+            AutoPostBack="true"
+            OnTextChanged="txtBuscarCategoria_TextChanged" />
+    </div>
+</div>
+
         <div class="col-md-4">
             <div class="mb-3">
                 <label class="form-label">Nombre</label>

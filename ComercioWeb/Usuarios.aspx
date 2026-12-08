@@ -1,5 +1,4 @@
 ﻿
-
 <%@ Page Title="Gestión de usuarios" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Usuarios.aspx.cs" Inherits="ComercioWeb.Usuarios" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -39,6 +38,19 @@
 <hr />
 
 <h2 class="mt-4">Vendedores aprobados</h2>
+    
+<div class="row mb-3">
+    <div class="col-md-6">
+        <asp:TextBox
+            ID="txtBuscarVendedor"
+            runat="server"
+            CssClass="form-control"
+            placeholder="Buscar por nombre, apellido o usuario..."
+            AutoPostBack="true"
+            OnTextChanged="txtBuscarVendedor_TextChanged" />
+    </div>
+</div>
+
     <div class="mb-3">
     <a href="UsuariosInactivos.aspx">Ver vendedores inactivos</a>
 </div>
@@ -56,17 +68,25 @@
         <asp:BoundField DataField="Apellido" HeaderText="Apellido" />
 
         <asp:TemplateField HeaderText="Acciones">
-            <ItemTemplate>
-                <asp:Button
-                    ID="btnDesactivar"
-                    runat="server"
-                    Text="Desactivar"
-                    CssClass="btn btn-outline-danger btn-sm"
-                    CommandName="Desactivar"
-                    CommandArgument='<%# Eval("Id") %>'
-                    OnClientClick="return confirm('¿Está seguro de desactivar este vendedor?');" />
-            </ItemTemplate>
-        </asp:TemplateField>
+    <ItemTemplate>
+        <asp:Button
+            ID="btnEditar"
+            runat="server"
+            Text="Editar"
+            CssClass="btn btn-primary btn-sm"
+            CommandName="Editar"
+            CommandArgument='<%# Eval("Id") %>' />
+
+        <asp:Button
+            ID="btnDesactivar"
+            runat="server"
+            Text="Desactivar"
+            CssClass="btn btn-outline-danger btn-sm"
+            CommandName="Desactivar"
+            CommandArgument='<%# Eval("Id") %>'
+            OnClientClick="return confirm('¿Está seguro de desactivar este vendedor?');" />
+    </ItemTemplate>
+</asp:TemplateField>
     </Columns>
 
 </asp:GridView>

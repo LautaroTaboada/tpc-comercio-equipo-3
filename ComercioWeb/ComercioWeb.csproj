@@ -83,6 +83,7 @@
     <Content Include="Login.aspx" />
     <Content Include="Marcas.aspx" />
     <Content Include="MarcasInactivas.aspx" />
+    <Content Include="ModificarVendedor.aspx" />
     <Content Include="NuevaCompra.aspx" />
     <Content Include="NuevaVenta.aspx" />
     <Content Include="Productos.aspx" />
@@ -217,6 +218,13 @@
     </Compile>
     <Compile Include="MarcasInactivas.aspx.designer.cs">
       <DependentUpon>MarcasInactivas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ModificarVendedor.aspx.cs">
+      <DependentUpon>ModificarVendedor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ModificarVendedor.aspx.designer.cs">
+      <DependentUpon>ModificarVendedor.aspx</DependentUpon>
     </Compile>
     <Compile Include="NuevaCompra.aspx.cs">
       <DependentUpon>NuevaCompra.aspx</DependentUpon>
