@@ -48,6 +48,11 @@
                     Display="Dynamic"
                     runat="server" />
             </div>
+            <div class="mb-3">
+                <label class="form-label">Nueva contraseña (dejar vacío para no cambiarla)</label>
+                <asp:TextBox runat="server" ID="txtPassword" CssClass="form-control" TextMode="Password" MaxLength="200" />
+            </div>
+
 
             <div class="mb-3">
                 <asp:Label runat="server" ID="lblError" CssClass="text-danger" Visible="false" />

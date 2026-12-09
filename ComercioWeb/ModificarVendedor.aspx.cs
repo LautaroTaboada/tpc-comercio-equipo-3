@@ -75,6 +75,11 @@ namespace ComercioWeb
 
             negocio.modificar(usuario);
 
+            if (txtPassword.Text != "")
+            {
+                negocio.cambiarPassword(usuario.Id, txtPassword.Text);
+            }
+
             Response.Redirect("Usuarios.aspx");
         }
     }

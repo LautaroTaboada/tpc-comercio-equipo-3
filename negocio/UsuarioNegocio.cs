@@ -431,7 +431,26 @@ namespace negocio
                 datos.cerrarConexion();
             }
         }
+        public void cambiarPassword(int idUsuario, string password)
+        {
+            AccesoDatos datos = new AccesoDatos();
 
+            try
+            {
+                datos.setearConsulta("UPDATE Usuario SET password = @password WHERE idUsuario = @idUsuario");
+                datos.setearParametro("@password", password);
+                datos.setearParametro("@idUsuario", idUsuario);
+                datos.ejecutarAccion();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
 
     }
 }
