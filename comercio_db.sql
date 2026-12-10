@@ -37,6 +37,7 @@ CREATE TABLE Usuario (
     nombre        NVARCHAR(100) NOT NULL,
     apellido      NVARCHAR(100) NOT NULL,
     activo        BIT NOT NULL CONSTRAINT DF_Usuario_activo DEFAULT 1,
+    aprobado      BIT NOT NULL CONSTRAINT DF_Usuario_aprobado DEFAULT 1,
     idPerfil      INT NOT NULL,
     CONSTRAINT PK_Usuario PRIMARY KEY (idUsuario),
     CONSTRAINT UQ_Usuario_nombreUsuario UNIQUE (nombreUsuario),
@@ -253,7 +254,6 @@ ORDER BY p.nombre;
 GO
 
 
-
 CREATE PROCEDURE storedListarProductos
 AS
 BEGIN
@@ -326,4 +326,23 @@ BEGIN
 
     SELECT SCOPE_IDENTITY();
 END
+GO
+/* ------------------------------------------------------------
+   VENTAS DE PRUEBA
+   Se cargan con el mismo procedimiento que usa el sistema,
+   así el número de factura sigue la secuencia.
+   ------------------------------------------------------------ */
+EXEC storedAgregarVenta @idCliente = 1, @idUsuario = 2, @total = 7760.00;
+EXEC storedAgregarVenta @idCliente = 2, @idUsuario = 1, @total = 4140.00;
+
+INSERT INTO DetalleVenta (cantidad, precioUnitario, subtotal, idVenta, idProducto) VALUES
+    (1, 4160.00, 4160.00, 1, 1),  -- Yerba: 3200 x 1,30
+    (2, 1800.00, 3600.00, 1, 5),  -- Gaseosa: 1500 x 1,20
+    (1, 1890.00, 1890.00, 2, 3),  -- Detergente: 1400 x 1,35
+    (1, 2250.00, 2250.00, 2, 2);  -- Aceite: 1800 x 1,25
+
+-- Las ventas descuentan stock, igual que en el sistema.
+UPDATE Producto
+SET stockActual = stockActual - ISNULL((SELECT SUM(d.cantidad)
+                                        FROM DetalleVenta d WHERE d.idProducto = Producto.idProducto), 0);
 GO

@@ -23,7 +23,8 @@
                 <asp:RequiredFieldValidator ErrorMessage="El nombre es obligatorio."
                     ControlToValidate="txtNombre" runat="server" CssClass="text-danger" />
             </div>
-            <asp:Button Text="Agregar" runat="server" ID="btnAgregar" CssClass="btn btn-primary" OnClick="btnAgregar_Click"  />
+            <asp:Button Text="Agregar" runat="server" ID="btnAgregar" CssClass="btn btn-primary" OnClick="btnAgregar_Click" />
+            <asp:Label ID="lblMensaje" runat="server" CssClass="d-block mt-2" />
         </div>
         <div class="col-md-8">
             <asp:GridView ID="gvMarcas" runat="server"

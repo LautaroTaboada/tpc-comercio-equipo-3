@@ -41,11 +41,16 @@ namespace ComercioWeb
 
             nueva.Nombre = txtNombre.Text.Trim();
 
-            if (nueva.Nombre != "" && !negocio.existe(nueva.Nombre))
+            if (!negocio.existe(nueva.Nombre))
             {
                 negocio.agregar(nueva);
                 txtNombre.Text = "";
+                lblMensaje.Text = "Marca agregada correctamente";
                 cargarMarcas();
+            }
+            else
+            {
+                lblMensaje.Text = "La marca ya existe";
             }
         }
         protected void gvMarcas_SelectedIndexChanged(object sender, EventArgs e)

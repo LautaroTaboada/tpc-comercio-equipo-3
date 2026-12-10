@@ -26,6 +26,10 @@ namespace ComercioWeb
             lblComprasMes.Text = negocio.obtenerComprasDelMes().ToString("C2");
             lblStockBajo.Text = negocio.obtenerProductosStockBajo().ToString();
             lblVendedoresActivos.Text = negocio.obtenerVendedoresActivos().ToString();
+
+            bool esAdmin = Seguridad.esAdmin(Session["usuario"]);
+            phCompras.Visible = esAdmin;
+            phVendedores.Visible = esAdmin;
         }
     }
 }

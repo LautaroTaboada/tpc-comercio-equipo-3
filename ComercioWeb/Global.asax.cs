@@ -35,9 +35,8 @@ namespace ComercioWeb
         {
             Exception exc = Server.GetLastError();
 
-            Server.ClearError();
-
-            Response.Write("<pre>" + Server.HtmlEncode(exc.ToString()) + "</pre>");
+            Session.Add("error", exc.ToString());
+            Server.Transfer("Error.aspx");
         }
 
 
