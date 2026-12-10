@@ -31,13 +31,13 @@ namespace boostrabdesdecero
                 usuario.NombreUsuario == "" || usuario.Password == "" ||
                 repetirPassword == "")
             {
-                Response.Write("<script>alert('Todos los campos son obligatorios.');</script>");
+                mostrarMensaje("Todos los campos son obligatorios.", false); 
                 return;
             }
 
             if (usuario.Password != repetirPassword)
             {
-                Response.Write("<script>alert('Las contraseñas no coinciden.');</script>");
+                mostrarMensaje("Las contraseñas no coinciden.", false);
                 return;
             }
 
@@ -45,13 +45,18 @@ namespace boostrabdesdecero
 
             if (negocio.existeUsuario(usuario.NombreUsuario))
             {
-                Response.Write("<script>alert('El nombre de usuario ya existe.');</script>");
+                mostrarMensaje("El nombre de usuario ya existe.", false);
                 return;
             }
 
             negocio.registrar(usuario);
+            mostrarMensaje("Usuario registrado correctamente. Tu solicitud está pendiente de aprobación.", true);
+        }
 
-            Response.Write("<script>alert('Usuario registrado correctamente. Tu solicitud está pendiente de aprobación.');</script>");
+        private void mostrarMensaje(string mensaje, bool exito)
+        {
+            lblMensaje.Text = mensaje;
+            lblMensaje.CssClass = exito ? "d-block mt-2 text-success" : "d-block mt-2 text-danger";
         }
     }
 }

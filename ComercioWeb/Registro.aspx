@@ -42,7 +42,7 @@
                 ID="btnRegistrar"
                 OnClick="btnRegistrar_Click"
                 runat="server" />
-
+            <asp:Label ID="lblMensaje" runat="server" CssClass="d-block mt-2" />
             <p class="mt-3">
                 ¿Ya tenés cuenta?
                 <a href="Login.aspx">Iniciar sesión</a>

@@ -16,7 +16,8 @@ namespace ComercioWeb
             if (!IsPostBack)
             {
                 CompraNegocio negocio = new CompraNegocio();
-                gvCompras.DataSource = negocio.listar();
+                Session["listaCompras"] = negocio.listar();
+                gvCompras.DataSource = Session["listaCompras"];
                 gvCompras.DataBind();
             }
         }
@@ -34,6 +35,17 @@ namespace ComercioWeb
             gvDetalle.DataBind();
             lblTotal.Text = compra.Total.ToString("C2");
             pnlDetalle.Visible = true;
+        }
+        protected void txtFiltro_TextChanged(object sender, EventArgs e)
+        {
+            List<Compra> lista = (List<Compra>)Session["listaCompras"];
+            string filtro = txtFiltro.Text.ToUpper();
+
+            gvCompras.DataSource = lista.FindAll(x =>
+                x.Id.ToString().Contains(filtro) ||
+                x.Proveedor.RazonSocial.ToUpper().Contains(filtro));
+            gvCompras.DataBind();
+            pnlDetalle.Visible = false;
         }
     }
 }

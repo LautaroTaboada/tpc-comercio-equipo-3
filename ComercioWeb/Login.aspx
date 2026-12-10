@@ -14,19 +14,19 @@
             <label class="form-label">Nombre de usuario</label>
             <asp:TextBox runat="server" CssClass="form-control" ID="txtEmail" />
         </div>
-        
+
         <div class="mb-3">
             <label class="form-label">Contraseña</label>
             <asp:TextBox runat="server" CssClass="form-control" ID="txtPassword" TextMode="Password" />
         </div>
-            
+
         <asp:Button
             Text="Ingresar"
             CssClass="btn btn-primary"
             ID="btnAceptar"
             OnClick="btnAceptar_Click"
             runat="server" />
-
+        <asp:Label ID="lblMensaje" runat="server" CssClass="d-block mt-2 text-danger" />
         <p class="mt-3">
             ¿No tenés cuenta?
             <a href="Registro.aspx">Registrarse</a>

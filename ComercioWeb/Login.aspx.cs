@@ -40,7 +40,7 @@ namespace boostrabdesdecero
             }
             else
             {
-                Response.Write("<script>alert('Usuario o contraseña incorrectos');</script>");
+                lblMensaje.Text = "Usuario o contraseña incorrectos, o cuenta pendiente de aprobación.";
             }
         }
     }

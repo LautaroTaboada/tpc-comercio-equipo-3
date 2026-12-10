@@ -3,6 +3,11 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <h1 class="mb-3">Historial de compras</h1>
+    <div class="mb-3 col-md-4">
+        <asp:TextBox ID="txtFiltro" runat="server" CssClass="form-control"
+            placeholder="Buscar por número o proveedor"
+            AutoPostBack="true" OnTextChanged="txtFiltro_TextChanged" />
+    </div>
     <asp:GridView ID="gvCompras" runat="server"
         DataKeyNames="Id"
         CssClass="table"
