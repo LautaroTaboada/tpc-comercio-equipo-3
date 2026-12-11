@@ -10,9 +10,13 @@
     <div class="dashboard-container">
 
         <div class="dashboard-header">
-            <h2>Panel de control</h2>
-            <p>Resumen general del comercio</p>
-        </div>
+    <h2>
+        <asp:Label ID="lblBienvenida" runat="server" />
+    </h2>
+    <p>
+        <asp:Label ID="lblMensajeBienvenida" runat="server" />
+    </p>
+</div>
 
         <div class="dashboard-grid">
 

@@ -1,4 +1,5 @@
-﻿using negocio;
+﻿using dominio;
+using negocio;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,25 @@ namespace ComercioWeb
         {
             if (!IsPostBack)
             {
+                if (Session["usuario"] == null)
+                {
+                    Response.Redirect("Login.aspx");
+                    return;
+                }
+
+                Usuario usuario = (Usuario)Session["usuario"];
+
+                if (Seguridad.esAdmin(usuario))
+                {
+                    lblBienvenida.Text = "¡Bienvenido, Administrador!";
+                    lblMensajeBienvenida.Text = "Panel de gestión del comercio.";
+                }
+                else
+                {
+                    lblBienvenida.Text = "¡Bienvenido, " + usuario.Nombre + "!";
+                    lblMensajeBienvenida.Text = "Nos alegra tenerte nuevamente.";
+                }
+
                 cargarDashboard();
             }
         }
