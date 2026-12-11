@@ -19,7 +19,7 @@
         </div>
         <div class="col-md-2">
             <label class="form-label">Cantidad</label>
-            <asp:TextBox runat="server" ID="txtCantidad" CssClass="form-control" TextMode="Number" />
+            <asp:TextBox runat="server" ID="txtCantidad" CssClass="form-control" TextMode="Number" min="1" />
         </div>
         <div class="col-md-3">
             <label class="form-label">Precio unitario</label>

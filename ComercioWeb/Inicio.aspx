@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Dashboard" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Inicio.aspx.cs" Inherits="ComercioWeb.Inicio" %>
+﻿<%@ Page Title="Comercio Web" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Inicio.aspx.cs" Inherits="ComercioWeb.Inicio" %>
 
 <asp:Content ID="ContentCSS" ContentPlaceHolderID="head" runat="server">
     <link href="Content/Dashboard.css" rel="stylesheet" />
