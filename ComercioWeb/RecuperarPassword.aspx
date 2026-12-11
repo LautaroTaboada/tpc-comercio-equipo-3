@@ -1,4 +1,5 @@
-﻿<%@ Page Title="Recuperar contraseña" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="RecuperarPassword.aspx.cs" Inherits="boostrabdesdecero.RecuperarPassword" %>
+﻿
+<%@ Page Title="Recuperar contraseña" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="RecuperarPassword.aspx.cs" Inherits="boostrabdesdecero.RecuperarPassword" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -10,28 +11,30 @@
 
             <h2 class="mb-4">Recuperar contraseña</h2>
 
-            <p>Ingresá tu nombre de usuario y el correo electronico asociado a tu cuenta.</p>
+            <div class="alert alert-info">
+                Ingresá tu nombre de usuario para identificar tu cuenta.
+                El administrador podrá verificar tus datos y asignarte una nueva contraseña.
+            </div>
 
             <div class="mb-3">
                 <label class="form-label">Nombre de usuario</label>
-                <asp:TextBox runat="server" CssClass="form-control" ID="txtUsuario" />
+                <asp:TextBox ID="txtUsuario" runat="server"
+                    CssClass="form-control"
+                    placeholder="Ingresá tu nombre de usuario">
+                </asp:TextBox>
             </div>
-            <div class="mb-3">
-           <label class="form-label">Correo electrónico</label>
-           <asp:TextBox runat="server" CssClass="form-control"
-           ID="txtEmail" TextMode="Email" />
-           </div>
 
-            <asp:Button
-                Text="Continuar"
+            <asp:Button ID="btnSolicitar" runat="server"
+                Text="Solicitar restablecimiento"
                 CssClass="btn btn-primary"
-                ID="btnContinuar"
-                OnClick="btnContinuar_Click"
-                runat="server" />
+                OnClick="btnSolicitar_Click" />
 
-            <p class="mt-3">
+            <asp:Label ID="lblMensaje" runat="server"
+                CssClass="d-block mt-3" />
+
+            <div class="mt-3">
                 <a href="Login.aspx">Volver al inicio de sesión</a>
-            </p>
+            </div>
 
         </div>
     </div>

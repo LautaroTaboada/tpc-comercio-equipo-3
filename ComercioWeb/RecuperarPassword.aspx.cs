@@ -15,44 +15,19 @@ namespace boostrabdesdecero
 
         }
 
-        protected void btnContinuar_Click(object sender, EventArgs e)
+        protected void btnSolicitar_Click(object sender, EventArgs e)
         {
-            string usuario = txtUsuario.Text.Trim();
-            string email = txtEmail.Text.Trim();
-
-            if (usuario == "" || email == "")
+            if (string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
-                Response.Write("<script>alert('Completá todos los campos.');</script>");
+                lblMensaje.Text = "Ingresá tu nombre de usuario.";
+                lblMensaje.CssClass = "d-block mt-3 text-danger";
                 return;
             }
 
-            UsuarioNegocio negocio = new UsuarioNegocio();
+            lblMensaje.Text = "Tu nombre de usuario es: " + Server.HtmlEncode(txtUsuario.Text.Trim()) +
+                ". Comunicate con el administrador para solicitar una nueva contraseña.";
 
-            //bool coincide = negocio.verificarUsuarioEmail(usuario, email);
-            bool coincide = false;
-            if (coincide)
-            {
-                try
-                {
-                    EmailService servicio = new EmailService();
-
-                    servicio.enviarEmail(
-                        email,
-                        "Prueba ComercioWeb",
-                        "El servicio de correo funciona correctamente."
-                    );
-
-                    Response.Write("<script>alert('Correo enviado correctamente.');</script>");
-                }
-                catch (Exception)
-                {
-                    Response.Write("<script>alert('No se pudo enviar el correo. Revisá la configuración.');</script>");
-                }
-            }
-            else
-            {
-                Response.Write("<script>alert('El usuario y el correo no coinciden.');</script>");
-            }
+            lblMensaje.CssClass = "d-block mt-3 text-success";
         }
     }
 }
